@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated learner profile for syncing anatomy study progress across devices.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "LessonSyncState": {
+      "title": "LessonSyncState",
+      "description": "Per-lesson saved study answers, custom label coordinates, and non-destructive image crop/deskew settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonId": {
+          "type": "string",
+          "enum": ["lesson-1", "lesson-2", "lesson-3", "lesson-4", "lesson-5"],
+          "maxLength": 32,
+          "pattern": "^lesson-[1-5]$"
+        },
+        "hideBoldGroups": {
+          "type": "boolean"
+        },
+        "imageTransform": {
+          "type": "object",
+          "description": "Non-destructive crop, rotation, brightness, contrast, and paper clean parameters."
+        },
+        "progress": {
+          "type": "object",
+          "description": "Map of labelId to study progress entry."
+        },
+        "customLabels": {
+          "type": "array",
+          "description": "Bounded list of customized anatomical label boxes (max 120 items)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "lessonId",
+        "hideBoldGroups",
+        "imageTransform",
+        "progress",
+        "customLabels",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private learner profile document keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/lessonStates/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonSyncState" },
+      "description": "Learner study progress, custom label coordinates, and image transform settings for each of the 5 skull anatomy lessons."
+    }
+  }
+}

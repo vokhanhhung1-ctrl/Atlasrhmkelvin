@@ -1,0 +1,6 @@
+{
+  "name": "Giải Phẫu Xương Sọ - Atlas Tương Tác",
+  "description": "Ứng dụng học Giải phẫu học phần đầu và xương sọ tương tác trực tiếp trên 5 bảng Atlas Netter tiếng Việt, hỗ trợ cắt chỉnh ảnh Canvas, gõ điền nhãn thông minh, chế độ chỉnh sửa tọa độ và đồng bộ Google.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,174 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Global Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidLessonId(lessonId) {
+      return lessonId is string && lessonId.size() <= 32 && lessonId.matches('^lesson-[1-5]$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 && data.uid == request.auth.uid && data.uid == userId
+        && data.displayName is string && data.displayName.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidImageTransform(t) {
+      return t is map
+        && t.keys().hasAll(['cropTop', 'cropRight', 'cropBottom', 'cropLeft', 'rotation', 'brightness', 'contrast', 'paperClean'])
+        && t.keys().hasOnly(['cropTop', 'cropRight', 'cropBottom', 'cropLeft', 'rotation', 'brightness', 'contrast', 'paperClean'])
+        && t.cropTop is number && t.cropTop >= 0 && t.cropTop <= 45
+        && t.cropRight is number && t.cropRight >= 0 && t.cropRight <= 45
+        && t.cropBottom is number && t.cropBottom >= 0 && t.cropBottom <= 45
+        && t.cropLeft is number && t.cropLeft >= 0 && t.cropLeft <= 45
+        && t.rotation is number && t.rotation >= -10 && t.rotation <= 10
+        && t.brightness is number && t.brightness >= 50 && t.brightness <= 180
+        && t.contrast is number && t.contrast >= 50 && t.contrast <= 200
+        && t.paperClean is number && t.paperClean >= 0 && t.paperClean <= 100;
+    }
+
+    function isValidCustomLabels(labels) {
+      return labels is list
+        && labels.size() <= 120
+        && (labels.size() == 0 || labels[0] is map);
+    }
+
+    function isValidLessonSyncState(data, userId, lessonId) {
+      return data.keys().hasAll([
+          'ownerId', 'lessonId', 'hideBoldGroups', 'imageTransform',
+          'progress', 'customLabels', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'lessonId', 'hideBoldGroups', 'imageTransform',
+          'progress', 'customLabels', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.ownerId == request.auth.uid && data.ownerId == userId
+        && data.lessonId is string && data.lessonId.size() <= 32 && data.lessonId == lessonId && isValidLessonId(data.lessonId)
+        && data.hideBoldGroups is bool
+        && isValidImageTransform(data.imageTransform)
+        && data.progress is map && data.progress.size() <= 150
+        && isValidCustomLabels(data.customLabels)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function hasActiveParentProfile(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId))
+        && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+    }
+
+    // Users collection (Private PII isolated strictly to owner)
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['updatedAt'])
+        );
+
+      allow delete: if isVerifiedUser() && isValidId(userId) && isOwner(userId);
+
+      // Subcollection: Per-lesson study progress, coordinates, and image settings
+      match /lessonStates/{lessonId} {
+        allow get: if isSignedIn()
+          && isValidId(userId)
+          && isValidLessonId(lessonId)
+          && isOwner(userId)
+          && hasActiveParentProfile(userId);
+
+        allow list: if isSignedIn()
+          && isOwner(userId)
+          && resource.data.ownerId == request.auth.uid
+          && hasActiveParentProfile(userId);
+
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidLessonId(lessonId)
+          && isOwner(userId)
+          && isValidLessonSyncState(incoming(), userId, lessonId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasActiveParentProfile(userId);
+
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidLessonId(lessonId)
+          && isOwner(userId)
+          && isValidLessonSyncState(incoming(), userId, lessonId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().lessonId == existing().lessonId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            // Action 1: Update study progress & display preferences
+            incoming().diff(existing()).affectedKeys().hasOnly(['progress', 'hideBoldGroups', 'updatedAt'])
+            || incoming().diff(existing()).affectedKeys().hasOnly(['progress', 'updatedAt'])
+            || incoming().diff(existing()).affectedKeys().hasOnly(['hideBoldGroups', 'updatedAt'])
+            // Action 2: Update Edit Mode coordinates & image crop/deskew settings
+            || incoming().diff(existing()).affectedKeys().hasOnly(['imageTransform', 'customLabels', 'updatedAt'])
+            || incoming().diff(existing()).affectedKeys().hasOnly(['imageTransform', 'updatedAt'])
+            || incoming().diff(existing()).affectedKeys().hasOnly(['customLabels', 'updatedAt'])
+            // Action 3: Full import / restore state
+            || incoming().diff(existing()).affectedKeys().hasOnly(['progress', 'hideBoldGroups', 'imageTransform', 'customLabels', 'updatedAt'])
+          )
+          && hasActiveParentProfile(userId);
+
+        allow delete: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidLessonId(lessonId)
+          && isOwner(userId)
+          && hasActiveParentProfile(userId);
+      }
+    }
+  }
+}

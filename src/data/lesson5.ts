@@ -1,0 +1,111 @@
+import { LessonDefinition } from '../types/anatomy';
+
+const PAPER_BG = '#eef1f4';
+
+export const LESSON_5: LessonDefinition = {
+  id: 'lesson-5',
+  order: 5,
+  shortTitle: 'Bài 5 · Nhìn bên & Hố DTD',
+  title: 'Bài 5: Xương Sọ Nhìn Bên & Hố Dưới Thái Dương',
+  subtitle: 'Mặt ngoài hộp sọ nhìn bên và hố dưới thái dương khi bộc lộ cung gò má',
+  imageUrl:
+    '/assets/aistudio/1797524273123_46013404408295079_7836416919689208260_8cb35eb50015f4ce6548a90b6ce4f55f_45e3b08a.jpg',
+  defaultTransform: {
+    cropTop: 2.5,
+    cropRight: 1.5,
+    cropBottom: 3.5,
+    cropLeft: 1.5,
+    rotation: 0.4,
+    brightness: 105,
+    contrast: 110,
+    paperClean: 48,
+  },
+  defaultLabels: [
+    // === PHẦN TRÊN: XƯƠNG SỌ NHÌN BÊN ===
+    // Bên trái & trên
+    { id: 'l5-g-buom-top', answer: 'Xương bướm', group: 'Xương bướm', isBoldGroup: true, x: 5.0, y: 2.8, width: 11.2, height: 2.0, bgColor: PAPER_BG, align: 'right' },
+    { id: 'l5-canh-lon', answer: 'Cánh lớn', group: 'Xương bướm', x: 11.2, y: 4.9, width: 8.2, height: 1.9, bgColor: PAPER_BG, align: 'right' },
+    { id: 'l5-g-tran', answer: 'Xương trán', group: 'Xương trán', isBoldGroup: true, x: 4.8, y: 8.6, width: 10.2, height: 1.9, bgColor: PAPER_BG, align: 'right' },
+    {
+      id: 'l5-khuyet-lo-tren-o-mat',
+      answer: 'Khuyết lỗ trên ổ mắt',
+      acceptedAnswers: ['Khuyết trên ổ mắt', 'Lỗ trên ổ mắt', 'Khuyết (lỗ) trên ổ mắt'],
+      group: 'Xương trán',
+      x: 3.0,
+      y: 10.5,
+      width: 16.0,
+      height: 2.0,
+      bgColor: PAPER_BG,
+      align: 'right',
+    },
+    { id: 'l5-u-tren-goc-mui', answer: 'Ụ trên gốc mũi', group: 'Xương trán', x: 6.8, y: 13.3, width: 12.2, height: 1.9, bgColor: PAPER_BG, align: 'right' },
+    { id: 'l5-g-sang', answer: 'Xương sàng', group: 'Xương sàng', isBoldGroup: true, x: 4.5, y: 17.2, width: 10.2, height: 1.9, bgColor: PAPER_BG, align: 'right' },
+    { id: 'l5-manh-o-mat', answer: 'Mảnh ổ mắt', group: 'Xương sàng', x: 8.5, y: 19.3, width: 10.2, height: 1.9, bgColor: PAPER_BG, align: 'right' },
+    { id: 'l5-xuong-le', answer: 'Xương lệ', group: 'Xương mặt', x: 10.8, y: 22.9, width: 7.8, height: 1.9, bgColor: PAPER_BG, align: 'right' },
+    { id: 'l5-ho-tui-le', answer: 'Hố túi lệ', group: 'Xương mặt', x: 10.8, y: 26.2, width: 7.8, height: 1.9, bgColor: PAPER_BG, align: 'right' },
+    { id: 'l5-xuong-mui', answer: 'Xương mũi', group: 'Xương mặt', x: 9.2, y: 29.8, width: 9.0, height: 1.9, bgColor: PAPER_BG, align: 'right' },
+    { id: 'l5-g-ham-tren', answer: 'Xương hàm trên', group: 'Xương hàm trên', isBoldGroup: true, x: 3.5, y: 33.6, width: 13.8, height: 1.9, bgColor: PAPER_BG, align: 'right' },
+    { id: 'l5-mom-tran', answer: 'Mỏm trán', group: 'Xương hàm trên', x: 9.5, y: 35.8, width: 8.6, height: 1.9, bgColor: PAPER_BG, align: 'right' },
+    { id: 'l5-lo-duoi-o-mat', answer: 'Lỗ dưới ổ mắt', group: 'Xương hàm trên', x: 6.2, y: 38.6, width: 11.8, height: 1.9, bgColor: PAPER_BG, align: 'right' },
+    { id: 'l5-gai-mui-truoc', answer: 'Gai mũi trước', group: 'Xương hàm trên', x: 6.2, y: 41.3, width: 11.8, height: 1.9, bgColor: PAPER_BG, align: 'right' },
+    { id: 'l5-mom-huyet-rang', answer: 'Mỏm huyệt răng', group: 'Xương hàm trên', x: 4.0, y: 44.1, width: 14.0, height: 1.9, bgColor: PAPER_BG, align: 'right' },
+    { id: 'l5-g-go-ma', answer: 'Xương gò má', group: 'Xương gò má', isBoldGroup: true, x: 2.5, y: 48.5, width: 11.8, height: 1.9, bgColor: PAPER_BG, align: 'right' },
+    { id: 'l5-lo-go-ma-mat', answer: 'Lỗ gò má mặt', group: 'Xương gò má', x: 5.5, y: 50.8, width: 12.2, height: 1.9, bgColor: PAPER_BG, align: 'right' },
+    { id: 'l5-mom-thai-duong', answer: 'Mỏm thái dương', group: 'Xương gò má', x: 3.5, y: 54.0, width: 14.0, height: 1.9, bgColor: PAPER_BG, align: 'right' },
+    { id: 'l5-cung-go-ma', answer: 'Cung gò má', group: 'Xương gò má', x: 6.8, y: 57.1, width: 10.6, height: 2.0, bgColor: PAPER_BG, align: 'right' },
+
+    // Phía trên vòm sọ
+    { id: 'l5-xuong-dinh', answer: 'Xương đỉnh', group: 'Vòm sọ', x: 31.5, y: 3.4, width: 9.8, height: 2.0, bgColor: PAPER_BG, align: 'center' },
+    { id: 'l5-duong-khop-vanh', answer: 'Đường khớp vành', group: 'Vòm sọ', x: 25.5, y: 7.6, width: 14.0, height: 2.0, bgColor: PAPER_BG, align: 'right' },
+    { id: 'l5-thop-ben-truoc', answer: 'Thóp bên trước', group: 'Vòm sọ', x: 26.0, y: 11.6, width: 12.2, height: 2.0, bgColor: PAPER_BG, align: 'right' },
+    { id: 'l5-ho-thai-duong', answer: 'Hố thái dương', group: 'Vòm sọ', x: 49.5, y: 3.1, width: 11.8, height: 2.0, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-duong-thai-duong-tren', answer: 'Đường thái dương trên', group: 'Vòm sọ', x: 52.8, y: 4.8, width: 17.5, height: 2.0, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-duong-thai-duong-duoi', answer: 'Đường thái dương dưới', group: 'Vòm sọ', x: 56.8, y: 6.8, width: 18.0, height: 2.1, bgColor: PAPER_BG, align: 'left' },
+
+    // Bên phải: Xương thái dương, Xương chẩm, Xương hàm dưới
+    { id: 'l5-g-thai-duong-top', answer: 'Xương thái dương', group: 'Xương thái dương', isBoldGroup: true, x: 77.2, y: 0.4, width: 15.2, height: 2.0, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-phan-trai', answer: 'Phần trai', group: 'Xương thái dương', x: 79.8, y: 2.6, width: 8.5, height: 1.9, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-mom-go-ma', answer: 'Mỏm gò má', group: 'Xương thái dương', x: 80.0, y: 5.2, width: 10.8, height: 1.9, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-cu-khop', answer: 'Củ khớp', group: 'Xương thái dương', x: 80.2, y: 7.8, width: 8.2, height: 1.9, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-ranh-dm-td-giua', answer: 'Rãnh động mạch thái dương giữa', group: 'Xương thái dương', x: 80.2, y: 10.2, width: 15.5, height: 3.2, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-mao-tren-chum', answer: 'Mào trên chũm', group: 'Xương thái dương', x: 80.2, y: 14.4, width: 13.5, height: 1.9, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-lo-tai-ngoai', answer: 'Lỗ tai ngoài', group: 'Xương thái dương', x: 80.2, y: 17.2, width: 10.8, height: 1.9, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-mom-chum', answer: 'Mỏm chũm', group: 'Xương thái dương', x: 80.2, y: 20.1, width: 10.5, height: 1.9, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-duong-khop-lamda', answer: 'Đường khớp lăm-đa', group: 'Vòm sọ', x: 80.2, y: 23.2, width: 12.2, height: 3.1, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-xuong-cham', answer: 'Xương chẩm', group: 'Xương chẩm', x: 80.5, y: 27.6, width: 11.8, height: 2.0, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-xuong-duong-khau', answer: 'Xương đường khâu', group: 'Xương chẩm', x: 80.5, y: 31.3, width: 16.5, height: 2.0, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-u-cham-ngoai', answer: 'Ụ chẩm ngoài', group: 'Xương chẩm', x: 80.5, y: 34.8, width: 13.0, height: 2.0, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-diem-sao', answer: 'Điểm thóp sau bên (điểm sao)', group: 'Xương chẩm', x: 80.5, y: 38.0, width: 16.8, height: 3.3, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-g-ham-duoi', answer: 'Xương hàm dưới', group: 'Xương hàm dưới', isBoldGroup: true, x: 65.2, y: 43.4, width: 14.5, height: 1.9, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-dau-loi-cau', answer: 'Đầu (chỏm) mỏm lồi cầu', group: 'Xương hàm dưới', x: 67.2, y: 45.4, width: 21.5, height: 1.9, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-khuyet', answer: 'Khuyết', group: 'Xương hàm dưới', x: 67.2, y: 47.4, width: 7.5, height: 1.8, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-mom-vet', answer: 'Mỏm vẹt', group: 'Xương hàm dưới', x: 67.2, y: 49.3, width: 8.8, height: 1.8, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-canh-hd', answer: 'Cành', group: 'Xương hàm dưới', x: 67.2, y: 51.2, width: 6.5, height: 1.8, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-duong-chech', answer: 'Đường chếch', group: 'Xương hàm dưới', x: 67.2, y: 53.1, width: 12.2, height: 1.8, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-than-hd', answer: 'Thân', group: 'Xương hàm dưới', x: 67.2, y: 55.0, width: 6.5, height: 1.8, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-lo-cam', answer: 'Lỗ cằm', group: 'Xương hàm dưới', x: 67.2, y: 56.9, width: 8.2, height: 1.9, bgColor: PAPER_BG, align: 'left' },
+
+    // === PHẦN DƯỚI: HỐ DƯỚI THÁI DƯƠNG ===
+    // Bên trái
+    { id: 'l5-b-khe-chan-buom-ham', answer: 'Khe chân bướm hàm', group: 'Hố dưới thái dương', x: 9.5, y: 70.6, width: 16.5, height: 2.0, bgColor: PAPER_BG, align: 'right' },
+    { id: 'l5-b-khe-o-mat-duoi', answer: 'Khe ổ mắt dưới', group: 'Hố dưới thái dương', x: 13.5, y: 73.7, width: 12.5, height: 2.0, bgColor: PAPER_BG, align: 'right' },
+    { id: 'l5-b-mat-duoi-td-ht', answer: 'Mặt dưới thái dương của xương hàm trên', group: 'Hố dưới thái dương', x: 9.5, y: 76.9, width: 16.5, height: 3.3, bgColor: PAPER_BG, align: 'right' },
+    { id: 'l5-b-lo-huyet-rang', answer: 'Lỗ huyệt răng', group: 'Hố dưới thái dương', x: 14.5, y: 81.4, width: 11.5, height: 2.0, bgColor: PAPER_BG, align: 'right' },
+    { id: 'l5-b-cu-ham', answer: 'Củ hàm', group: 'Hố dưới thái dương', x: 19.0, y: 84.7, width: 7.0, height: 2.0, bgColor: PAPER_BG, align: 'right' },
+
+    // Bên phải & dưới
+    { id: 'l5-b-g-buom', answer: 'Xương bướm', group: 'Hố dưới thái dương', isBoldGroup: true, x: 78.8, y: 61.6, width: 11.8, height: 2.0, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-b-canh-lon', answer: 'Cánh lớn', group: 'Hố dưới thái dương', x: 81.8, y: 64.1, width: 8.8, height: 1.9, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-b-mao-duoi-td', answer: 'Mào dưới thái dương', group: 'Hố dưới thái dương', x: 81.8, y: 66.5, width: 17.5, height: 2.0, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-b-manh-ngoai', answer: 'Mảnh ngoài của mỏm chân bướm', group: 'Hố dưới thái dương', x: 81.8, y: 69.0, width: 16.2, height: 3.2, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-b-moc-manh-trong', answer: 'Móc của mảnh trong mỏm chân bướm', group: 'Hố dưới thái dương', x: 81.8, y: 73.2, width: 17.5, height: 3.2, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-b-lo-bau-duc', answer: 'Lỗ bầu dục', group: 'Hố dưới thái dương', x: 58.2, y: 82.4, width: 9.2, height: 2.0, bgColor: PAPER_BG, align: 'center' },
+    { id: 'l5-b-ho-chan-buom-kc', answer: 'Hố chân bướm - khẩu cái', group: 'Hố dưới thái dương', x: 56.2, y: 90.0, width: 21.0, height: 2.1, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-b-lo-buom-kc', answer: 'Lỗ bướm - khẩu cái', group: 'Hố dưới thái dương', x: 56.2, y: 93.1, width: 16.5, height: 2.1, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-b-g-thai-duong', answer: 'Xương thái dương', group: 'Hố dưới thái dương', isBoldGroup: true, x: 79.2, y: 80.5, width: 15.5, height: 2.0, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-b-lo-tai-ngoai', answer: 'Lỗ tai ngoài', group: 'Hố dưới thái dương', x: 82.2, y: 83.2, width: 11.2, height: 2.0, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-b-ho-ham-duoi', answer: 'Hố hàm dưới', group: 'Hố dưới thái dương', x: 82.2, y: 86.2, width: 12.2, height: 2.0, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-b-cu-khop', answer: 'Củ khớp', group: 'Hố dưới thái dương', x: 82.2, y: 89.3, width: 8.8, height: 2.0, bgColor: PAPER_BG, align: 'left' },
+    { id: 'l5-b-mom-tram', answer: 'Mỏm trâm', group: 'Hố dưới thái dương', x: 82.2, y: 92.6, width: 10.2, height: 2.0, bgColor: PAPER_BG, align: 'left' },
+  ],
+};
